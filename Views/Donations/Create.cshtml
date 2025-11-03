@@ -1,0 +1,65 @@
+﻿@model GiftOfTheGivers.Models.Donation
+
+@{
+    ViewData["Title"] = "New Donation";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-success">New Donation</h2>
+
+    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <label asp-for="ResourceType" class="form-label fw-bold"></label>
+            <input asp-for="ResourceType" class="form-control" placeholder="e.g., Food, Clothing" required />
+            <div class="invalid-feedback">
+                Please enter the type of resource.
+            </div>
+            <span asp-validation-for="ResourceType" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Quantity" class="form-label fw-bold"></label>
+            <input asp-for="Quantity" type="number" min="1" class="form-control" placeholder="Quantity" required />
+            <div class="invalid-feedback">
+                Please enter a valid quantity.
+            </div>
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Unit" class="form-label fw-bold"></label>
+            <input asp-for="Unit" class="form-control" placeholder="e.g., units, kg, liters" />
+            <span asp-validation-for="Unit" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success me-2 shadow-sm hover-scale">Donate</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary shadow-sm hover-scale">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        (() => {
+            'use strict'
+            const forms = document.querySelectorAll('.needs-validation')
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+
+    <style>
+        .hover-scale:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+    </style>
+}

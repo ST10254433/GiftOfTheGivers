@@ -1,0 +1,22 @@
+﻿@model GiftOfTheGivers.Models.Incident
+
+@{
+    ViewData["Title"] = "Delete Incident";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-danger">Delete Incident</h2>
+
+    <div class="alert alert-danger">
+        <h5>Are you sure you want to delete this incident?</h5>
+        <p><strong>Title:</strong> @Model.Title</p>
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Location:</strong> @Model.Location</p>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="IncidentId" />
+        <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

@@ -1,0 +1,36 @@
+﻿@model GiftOfTheGivers.Models.Incident
+
+@{
+    ViewData["Title"] = "Report Incident";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-warning">Report New Incident</h2>
+
+    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label fw-bold"></label>
+            <input asp-for="Title" class="form-control" required />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label fw-bold"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Location" class="form-label fw-bold"></label>
+            <input asp-for="Location" class="form-control" />
+            <span asp-validation-for="Location" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-warning me-2 shadow-sm hover-scale">Report Incident</button>
+        <a asp-action="Index" class="btn btn-secondary shadow-sm hover-scale">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,51 @@
+﻿@model IEnumerable<GiftOfTheGivers.Models.Incident>
+
+@{
+    ViewData["Title"] = "Incidents";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-warning">Incidents</h2>
+
+    <a class="btn btn-warning mb-3 shadow-sm hover-scale" asp-action="Create">Report New Incident</a>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No incidents reported yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                        <th>Reported At</th>
+                        <th>Reporter</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var incident in Model)
+                    {
+                        <tr>
+                            <td>@incident.Title</td>
+                            <td>@incident.Description</td>
+                            <td>@incident.Location</td>
+                            <td>@incident.ReportedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@incident.ReportedByUserId</td>
+                            <td>
+                                <a class="btn btn-sm btn-primary shadow-sm" asp-action="Edit" asp-route-id="@incident.IncidentId">Edit</a>
+                                <a class="btn btn-sm btn-danger shadow-sm" asp-action="Delete" asp-route-id="@incident.IncidentId">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

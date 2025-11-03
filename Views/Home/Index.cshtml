@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Gift of the Givers - Home";
+}
+
+<div class="container mt-5">
+    <!-- Hero Section -->
+    <div class="text-center py-5 bg-light rounded shadow-lg">
+        <h1 class="display-4 fw-bold text-success mb-3">Gift of the Givers Foundation</h1>
+        <p class="lead text-secondary mb-4">
+            Making a difference through donations, volunteers, and rapid disaster response.
+        </p>
+        <div class="mt-4">
+            <a class="btn btn-success btn-lg mx-2 shadow-sm hover-scale" asp-controller="Donations" asp-action="Create">Donate Now</a>
+            <a class="btn btn-warning btn-lg mx-2 shadow-sm hover-scale" asp-controller="Incidents" asp-action="Create">Report Incident</a>
+            <a class="btn btn-primary btn-lg mx-2 shadow-sm hover-scale" asp-controller="Volunteers" asp-action="Index">Join as Volunteer</a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row text-center mt-5">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 rounded-3 h-100 hover-shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Donations</h5>
+                    <p class="card-text text-muted">
+                        Contribute resources such as food, clothing, or funds to help those in need.
+                    </p>
+                    <a asp-controller="Donations" asp-action="Index" class="btn btn-outline-success btn-sm mt-2">View Donations</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 rounded-3 h-100 hover-shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-warning">Incidents</h5>
+                    <p class="card-text text-muted">
+                        Report disasters or emergencies so our teams can respond quickly.
+                    </p>
+                    <a asp-controller="Incidents" asp-action="Index" class="btn btn-outline-warning btn-sm mt-2">View Incidents</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 rounded-3 h-100 hover-shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Volunteers</h5>
+                    <p class="card-text text-muted">
+                        Join as a volunteer and help us reach affected communities faster.
+                    </p>
+                    <a asp-controller="Volunteers" asp-action="Index" class="btn btn-outline-primary btn-sm mt-2">View Volunteers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-shadow:hover {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        transform: translateY(-3px);
+        transition: all 0.3s ease;
+    }
+
+    .hover-scale:hover {
+        transform: scale(1.05);
+        transition: transform 0.3s ease;
+    }
+
+    .btn-outline-success:hover,
+    .btn-outline-warning:hover,
+    .btn-outline-primary:hover {
+        color: #fff !important;
+    }
+</style>

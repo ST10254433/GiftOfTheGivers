@@ -1,0 +1,44 @@
+﻿@model GiftOfTheGivers.Models.Volunteer
+
+@{
+    ViewData["Title"] = "Edit Volunteer";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Edit Volunteer</h2>
+
+    <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+        <input type="hidden" asp-for="VolunteerId" />
+
+        <div class="mb-3">
+            <label asp-for="UserId" class="form-label fw-bold"></label>
+            <input asp-for="UserId" class="form-control" required />
+            <span asp-validation-for="UserId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Skills" class="form-label fw-bold"></label>
+            <input asp-for="Skills" class="form-control" />
+            <span asp-validation-for="Skills" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Availability" class="form-label fw-bold"></label>
+            <input asp-for="Availability" class="form-control" />
+            <span asp-validation-for="Availability" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ProjectAssigned" class="form-label fw-bold"></label>
+            <input asp-for="ProjectAssigned" type="number" class="form-control" />
+            <span asp-validation-for="ProjectAssigned" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary me-2 shadow-sm hover-scale">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary shadow-sm hover-scale">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

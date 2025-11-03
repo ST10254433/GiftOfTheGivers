@@ -1,0 +1,19 @@
+﻿@model GiftOfTheGivers.Models.Incident
+
+@{
+    ViewData["Title"] = "Incident Details";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Incident Details</h2>
+
+    <div class="card shadow-sm rounded-3 p-3">
+        <p><strong>Title:</strong> @Model.Title</p>
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Location:</strong> @Model.Location</p>
+        <p><strong>Reported At:</strong> @Model.ReportedAt.ToString("yyyy-MM-dd HH:mm")</p>
+        <p><strong>Reporter:</strong> @Model.ReportedByUserId</p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>
+</div>
